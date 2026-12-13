@@ -1,0 +1,35 @@
+/* Entrar como invitado */
+.login-o {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 16px 0 12px;
+    font-size: 0.8rem;
+    opacity: 0.7;
+}
+
+.login-o::before,
+.login-o::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: rgba(244, 239, 230, 0.3);
+}
+
+.btn-invitado {
+    width: 100%;
+    background: transparent;
+    color: var(--lima);
+    border: 1.5px solid var(--lima);
+    border-radius: 14px;
+    padding: 12px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.login-aviso {
+    margin-top: 8px;
+    font-size: 0.75rem;
+    opacity: 0.7;
+}
