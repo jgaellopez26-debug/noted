@@ -7,6 +7,7 @@
     <title>Noted</title>
     <link rel="icon" href="icon.svg">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="invitado.css">
     <link rel="manifest" href="manifest.json">
     <link rel="apple-touch-icon" href="icon-192.png">
 
@@ -157,7 +158,7 @@
         </form>
     </div>
 
-    <div class="ajuste-card">
+    <div class="ajuste-card" id="cardPass">
         <h2>Cambiar contraseña</h2>
         <form id="formPass">
             <input type="password" id="ajPass" placeholder="Nueva contraseña (mínimo 6)" minlength="6" required autocomplete="new-password">
@@ -199,6 +200,10 @@
             <button type="submit" class="btn-principal">Iniciar sesión</button>
             <button type="button" id="btnCrear" class="btn-secundario">Crear cuenta</button>
         </form>
+
+        <div class="login-o"><span>o</span></div>
+        <button type="button" id="btnInvitado" class="btn-invitado">Entrar como invitado</button>
+        <p class="login-aviso">Como invitado tus tareas solo se guardan en este aparato.</p>
 
         <p class="login-msg" id="loginMsg"></p>
     </div>
