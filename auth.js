@@ -258,3 +258,129 @@ document.getElementById("btnBorrarTodo").addEventListener("click", () => {
     pintarProgreso();
     mensajeAj("Tareas borradas");
 });
+
+// ---------- Notificaciones ----------
+// Pega aquí tu llave PÚBLICA de VAPID (la privada NUNCA va aquí)
+const VAPID_PUBLICA = "BH_HEawDKEG6mPDeNmXl5k7m9uMkuonvbogrj_JnrCcVLTbkZg2H8P5uR_myp5n3gzlt-4cS2JKtF7KCw6ttI1Q";
+
+const btnNotif = document.getElementById("btnNotif");
+const notifEstado = document.getElementById("notifEstado");
+
+function llaveABytes(base64) {
+    const relleno = "=".repeat((4 - base64.length % 4) % 4);
+    const b64 = (base64 + relleno).replace(/-/g, "+").replace(/_/g, "/");
+    const crudo = atob(b64);
+    return Uint8Array.from(crudo, c => c.charCodeAt(0));
+}
+
+function notifSoportada() {
+    return "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+}
+
+async function registroSW() {
+    const reg = (await navigator.serviceWorker.getRegistration()) ||
+        (await navigator.serviceWorker.register("sw.js"));
+    await navigator.serviceWorker.ready;
+    return reg;
+}
+
+async function pintarNotif() {
+    if (!notifSoportada()) {
+        btnNotif.disabled = true;
+        btnNotif.textContent = "No disponible";
+        notifEstado.textContent = "Este navegador no permite notificaciones.";
+        return;
+    }
+    if (Notification.permission === "denied") {
+        btnNotif.disabled = true;
+        btnNotif.textContent = "Bloqueadas";
+        notifEstado.textContent = "Las bloqueaste en el navegador. Para activarlas, cambia el permiso del sitio en la configuración del navegador.";
+        return;
+    }
+    const reg = await navigator.serviceWorker.getRegistration();
+    const sub = reg ? await reg.pushManager.getSubscription() : null;
+    const activa = !!sub && Notification.permission === "granted";
+    btnNotif.disabled = false;
+    btnNotif.textContent = activa ? "Desactivar notificaciones" : "Activar notificaciones";
+    notifEstado.textContent = activa
+        ? "Las notificaciones están activas en este aparato."
+        : "Recibe avisos de tus tareas aunque la app esté cerrada.";
+}
+
+async function activarNotif() {
+    if (VAPID_PUBLICA.startsWith("PEGA_AQUI")) {
+        mensajeAj("Falta poner la llave pública en auth.js");
+        return;
+    }
+    if (!usuario) {
+        mensajeAj("Inicia sesión para activar las notificaciones");
+        return;
+    }
+    const permiso = await Notification.requestPermission();
+    if (permiso !== "granted") {
+        mensajeAj("No diste permiso para las notificaciones");
+        await pintarNotif();
+        return;
+    }
+    try {
+        const reg = await registroSW();
+        let sub = await reg.pushManager.getSubscription();
+        if (!sub) {
+            sub = await reg.pushManager.subscribe({
+                userVisibleOnly: true,
+                applicationServerKey: llaveABytes(VAPID_PUBLICA)
+            });
+        }
+        const datos = sub.toJSON();
+        const { error } = await sb.from("suscripciones").upsert(
+            {
+                user_id: usuario.id,
+                endpoint: datos.endpoint,
+                p256dh: datos.keys.p256dh,
+                auth: datos.keys.auth
+            },
+            { onConflict: "user_id,endpoint" }
+        );
+        if (error) throw error;
+        reg.showNotification("Noted", {
+            body: "Notificaciones activadas",
+            icon: "icon-192.png"
+        });
+        mensajeAj("Notificaciones activadas");
+    } catch (err) {
+        console.error(err);
+        mensajeAj("No se pudieron activar las notificaciones");
+    }
+    await pintarNotif();
+}
+
+async function desactivarNotif() {
+    try {
+        const reg = await navigator.serviceWorker.getRegistration();
+        const sub = reg ? await reg.pushManager.getSubscription() : null;
+        if (sub) {
+            const endpoint = sub.endpoint;
+            await sub.unsubscribe();
+            if (usuario) {
+                await sb.from("suscripciones").delete().eq("endpoint", endpoint);
+            }
+        }
+        mensajeAj("Notificaciones desactivadas");
+    } catch (err) {
+        console.error(err);
+        mensajeAj("No se pudieron desactivar");
+    }
+    await pintarNotif();
+}
+
+btnNotif.addEventListener("click", async () => {
+    const reg = notifSoportada() ? await navigator.serviceWorker.getRegistration() : null;
+    const sub = reg ? await reg.pushManager.getSubscription() : null;
+    if (sub && Notification.permission === "granted") {
+        await desactivarNotif();
+    } else {
+        await activarNotif();
+    }
+});
+
+pintarNotif();
