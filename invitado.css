@@ -33,3 +33,10 @@
     font-size: 0.75rem;
     opacity: 0.7;
 }
+
+/* Texto de ayuda en Ajustes */
+.ajuste-nota {
+    font-size: 0.85rem;
+    color: var(--suave);
+    min-height: 1.2em;
+}
