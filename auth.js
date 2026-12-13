@@ -17,6 +17,7 @@ function traducir(mensaje) {
     if (mensaje.includes("at least 6")) return "La contraseña debe tener al menos 6 caracteres";
     if (mensaje.includes("already registered")) return "Ese correo ya tiene cuenta, inicia sesión";
     if (mensaje.includes("Email not confirmed")) return "Confirma tu correo antes de entrar";
+    if (mensaje.includes("Anonymous sign-ins are disabled")) return "El acceso como invitado no está activado";
     return "Algo salió mal: " + mensaje;
 }
 
@@ -46,7 +47,23 @@ document.getElementById("btnCrear").addEventListener("click", async () => {
     }
 });
 
+// Entrar como invitado (sin correo)
+document.getElementById("btnInvitado").addEventListener("click", async () => {
+    loginMsg.textContent = "Entrando como invitado...";
+    const { error } = await sb.auth.signInAnonymously();
+    loginMsg.textContent = error ? traducir(error.message) : "";
+});
+
+// Un invitado pierde sus tareas al salir, así que se le avisa antes
+function confirmarSalida() {
+    if (usuario && usuario.is_anonymous) {
+        return confirm("Eres invitado: si sales, pierdes tus tareas. ¿Salir de todos modos?");
+    }
+    return true;
+}
+
 document.getElementById("btnSalir").addEventListener("click", async () => {
+    if (!confirmarSalida()) return;
     await sb.auth.signOut();
 });
 
@@ -177,6 +194,7 @@ const ajAvatar = document.getElementById("ajAvatar");
 const ajNombre = document.getElementById("ajNombre");
 const ajMsg = document.getElementById("ajMsg");
 const saludo = document.getElementById("saludo");
+const cardPass = document.getElementById("cardPass");
 
 function mensajeAj(texto) {
     ajMsg.textContent = texto;
@@ -189,10 +207,13 @@ function pintarCuenta() {
     const meta = usuario && usuario.user_metadata ? usuario.user_metadata : {};
     const nombre = meta.nombre || "";
     const correo = usuario ? usuario.email : "";
-    ajCorreo.textContent = correo;
+    const esInvitado = !!(usuario && usuario.is_anonymous);
+
+    ajCorreo.textContent = esInvitado ? "Invitado (solo en este aparato)" : correo;
     ajNombre.value = nombre;
-    ajAvatar.textContent = (nombre || correo || "N").charAt(0).toUpperCase();
+    ajAvatar.textContent = (nombre || (esInvitado ? "Invitado" : correo) || "N").charAt(0).toUpperCase();
     saludo.textContent = nombre ? "Hola, " + nombre : "";
+    cardPass.hidden = esInvitado;
 }
 
 sb.auth.onAuthStateChange(() => pintarCuenta());
@@ -221,6 +242,7 @@ document.getElementById("formPass").addEventListener("submit", async e => {
 });
 
 document.getElementById("btnCambiar").addEventListener("click", async () => {
+    if (!confirmarSalida()) return;
     await sb.auth.signOut();
     loginEmail.value = "";
     loginPass.value = "";
