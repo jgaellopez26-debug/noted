@@ -22,6 +22,7 @@
 
             <form id="captura" class="captura">
                 <input type="text" id="nueva" placeholder="¿Qué no quieres olvidar?" required>
+                <button type="button" id="nuevaPrioridad" class="estrella-nueva">☆ Prioritaria</button>
 
                 <div class="chips">
                     <button type="button" data-cat="Trabajo">Trabajo</button>
@@ -41,11 +42,16 @@
                 <button type="submit">Añadir</button>
             </form>
 
-            <div class="pestanas">
-                <button data-filtro="todas">Todas</button>
-                <button data-filtro="pendientes">Pendientes</button>
-                <button data-filtro="hechas">Hechas</button>
+            <div class="fila-filtros">
+                <button type="button" id="btnPrioridadFiltro" class="estrella-filtro" aria-label="Ver prioritarias">☆</button>
+                <div class="pestanas">
+                    <button data-filtro="todas">Todas</button>
+                    <button data-filtro="pendientes">Pendientes</button>
+                    <button data-filtro="hechas">Hechas</button>
+                </div>
             </div>
+
+            <div class="barra-categorias" id="barraCategorias"></div>
 
             <ul id="lista"></ul>
         </section>
@@ -230,6 +236,14 @@
             <div class="editar-chips" id="editar-chips"></div>
             <input type="datetime-local" id="editar-cuando">
             <select id="editar-repite"></select>
+            <button type="button" id="editar-prioridad">☆ Prioritaria</button>
+            <div class="editar-sub">
+                <div id="editar-subs"></div>
+                <div class="editar-sub-nueva">
+                    <input type="text" id="editar-sub-texto" placeholder="Nueva subtarea">
+                    <button type="button" id="editar-sub-agregar">Agregar subtarea</button>
+                </div>
+            </div>
             <div class="modal-botones">
                 <button id="editar-cancelar">Cancelar</button>
                 <button id="editar-guardar">Guardar</button>
