@@ -10,7 +10,6 @@
     <link rel="stylesheet" href="invitado.css">
     <link rel="manifest" href="manifest.json">
     <link rel="apple-touch-icon" href="icon-192.png">
-
 </head>
 <body>
     <main>
@@ -97,94 +96,99 @@
         </section>
 
         <section id="progreso" class="pantalla">
-    <header>
-        <p class="fecha">Tu avance</p>
-        <h1>Progreso</h1>
-    </header>
+            <header>
+                <p class="fecha">Tu avance</p>
+                <h1>Progreso</h1>
+            </header>
 
-    <div class="stat stat-verde">
-        <p class="stat-titulo">Tareas completadas</p>
-        <div class="stat-fila">
-            <div><strong id="tareasHoy">0</strong><span>Hoy</span></div>
-            <div><strong id="tareasSemana">0</strong><span>Semana</span></div>
-            <div><strong id="tareasMes">0</strong><span>Mes</span></div>
-        </div>
-    </div>
+            <div class="stat stat-verde">
+                <p class="stat-titulo">Tareas completadas</p>
+                <div class="stat-fila">
+                    <div><strong id="tareasHoy">0</strong><span>Hoy</span></div>
+                    <div><strong id="tareasSemana">0</strong><span>Semana</span></div>
+                    <div><strong id="tareasMes">0</strong><span>Mes</span></div>
+                </div>
+            </div>
 
-    <div class="stat stat-lima">
-        <p class="stat-titulo">Tiempo enfocado</p>
-        <div class="stat-fila">
-            <div><strong id="tiempoHoy">0 min</strong><span>Hoy</span></div>
-            <div><strong id="tiempoSemana">0 min</strong><span>Semana</span></div>
-            <div><strong id="tiempoMes">0 min</strong><span>Mes</span></div>
-        </div>
-    </div>
+            <div class="stat stat-lima">
+                <p class="stat-titulo">Tiempo enfocado</p>
+                <div class="stat-fila">
+                    <div><strong id="tiempoHoy">0 min</strong><span>Hoy</span></div>
+                    <div><strong id="tiempoSemana">0 min</strong><span>Semana</span></div>
+                    <div><strong id="tiempoMes">0 min</strong><span>Mes</span></div>
+                </div>
+            </div>
 
-    <div class="stat stat-racha">
-        <p class="stat-titulo">Racha</p>
-        <p class="racha"><strong id="racha">0</strong> días seguidos</p>
-    </div>
+            <div class="stat stat-racha">
+                <p class="stat-titulo">Racha</p>
+                <p class="racha"><strong id="racha">0</strong> días seguidos</p>
+            </div>
 
-    <div class="stat stat-cal">
-        <p class="stat-titulo" id="mesTitulo">Calendario</p>
-        <div class="cal-semana">
-            <span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span>
-        </div>
-        <div class="cal" id="calendario"></div>
-    </div>
-</section>
+            <div class="stat stat-cal">
+                <p class="stat-titulo" id="mesTitulo">Calendario</p>
+                <div class="cal-semana">
+                    <span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span>
+                </div>
+                <div class="cal" id="calendario"></div>
+            </div>
+        </section>
 
-<section id="ajustes" class="pantalla">
-    <header>
-        <p class="fecha">Tu cuenta</p>
-        <h1>Ajustes</h1>
-    </header>
+        <section id="ajustes" class="pantalla">
+            <header>
+                <p class="fecha">Tu cuenta</p>
+                <h1>Ajustes</h1>
+            </header>
 
-    <p class="ajuste-msg" id="ajMsg"></p>
+            <p class="ajuste-msg" id="ajMsg"></p>
 
-    <div class="cuenta">
-        <div class="avatar" id="ajAvatar">N</div>
-        <div class="cuenta-datos">
-            <strong>Sesión iniciada como</strong>
-            <span id="ajCorreo"></span>
-        </div>
-    </div>
+            <div class="cuenta">
+                <div class="avatar" id="ajAvatar">N</div>
+                <div class="cuenta-datos">
+                    <strong>Sesión iniciada como</strong>
+                    <span id="ajCorreo"></span>
+                </div>
+            </div>
 
-    <div class="ajuste-card">
-        <h2>Tu nombre</h2>
-        <form id="formNombre">
-            <input type="text" id="ajNombre" placeholder="¿Cómo te llamas?" maxlength="30">
-            <button type="submit" class="btn-verde">Guardar nombre</button>
-        </form>
-    </div>
+            <div class="ajuste-card">
+                <h2>Tu nombre</h2>
+                <form id="formNombre">
+                    <input type="text" id="ajNombre" placeholder="¿Cómo te llamas?" maxlength="30">
+                    <button type="submit" class="btn-verde">Guardar nombre</button>
+                </form>
+            </div>
 
-    <div class="ajuste-card" id="cardPass">
-        <h2>Cambiar contraseña</h2>
-        <form id="formPass">
-            <input type="password" id="ajPass" placeholder="Nueva contraseña (mínimo 6)" minlength="6" required autocomplete="new-password">
-            <input type="password" id="ajPass2" placeholder="Repite la contraseña" minlength="6" required autocomplete="new-password">
-            <button type="submit" class="btn-verde">Actualizar contraseña</button>
-        </form>
-    </div>
+            <div class="ajuste-card" id="cardPass">
+                <h2>Cambiar contraseña</h2>
+                <form id="formPass">
+                    <input type="password" id="ajPass" placeholder="Nueva contraseña (mínimo 6)" minlength="6" required autocomplete="new-password">
+                    <input type="password" id="ajPass2" placeholder="Repite la contraseña" minlength="6" required autocomplete="new-password">
+                    <button type="submit" class="btn-verde">Actualizar contraseña</button>
+                </form>
+            </div>
 
-    <div class="ajuste-card">
-        <h2>Notificaciones</h2>
-        <p class="ajuste-nota" id="notifEstado"></p>
-        <button type="button" id="btnNotif" class="btn-verde">Activar notificaciones</button>
-    </div>
+            <div class="ajuste-card">
+                <h2>Notificaciones</h2>
+                <p class="ajuste-nota" id="notifEstado"></p>
+                <button type="button" id="btnNotif" class="btn-verde">Activar notificaciones</button>
+            </div>
 
-    <div class="ajuste-card">
-        <h2>Sesión</h2>
-        <button type="button" id="btnCambiar" class="btn-borde">Cambiar de cuenta</button>
-        <button type="button" id="btnSalir" class="btn-borde">Cerrar sesión</button>
-    </div>
+            <div class="ajuste-card">
+                <h2>Sesión</h2>
+                <button type="button" id="btnCambiar" class="btn-borde">Cambiar de cuenta</button>
+                <button type="button" id="btnSalir" class="btn-borde">Cerrar sesión</button>
+            </div>
 
-    <div class="ajuste-card">
-        <h2>Zona de cuidado</h2>
-        <button type="button" id="btnBorrarTodo" class="btn-peligro">Borrar todas mis tareas</button>
-    </div>
-</section>
+            <div class="ajuste-card">
+                <h2>Zona de cuidado</h2>
+                <button type="button" id="btnBorrarTodo" class="btn-peligro">Borrar todas mis tareas</button>
+            </div>
 
+            <div class="ajustes-ayuda">
+                <h3>¿Resuelve tus dudas?</h3>
+                <p>Consulta el centro de ayuda de Noted.</p>
+                <a href="https://soportenoted.vercel.app/" class="ajustes-ayuda-btn">Ir al centro de ayuda</a>
+            </div>
+        </section>
     </main>
 
     <nav class="barra">
@@ -195,45 +199,46 @@
     </nav>
 
     <section id="login" class="login" hidden>
-    <div class="login-card">
-        <img src="icon.svg" alt="Noted" class="login-logo">
-        <h1>Noted</h1>
-        <p class="login-sub">Entra para guardar tus tareas y verlas en todos tus aparatos.</p>
+        <div class="login-card">
+            <img src="icon.svg" alt="Noted" class="login-logo">
+            <h1>Noted</h1>
+            <p class="login-sub">Entra para guardar tus tareas y verlas en todos tus aparatos.</p>
 
-        <form id="formLogin">
-            <input type="email" id="loginEmail" placeholder="Correo" autocomplete="email" required>
-            <input type="password" id="loginPass" placeholder="Contraseña (mínimo 6)" autocomplete="current-password" required minlength="6">
-            <button type="submit" class="btn-principal">Iniciar sesión</button>
-            <button type="button" id="btnCrear" class="btn-secundario">Crear cuenta</button>
-        </form>
+            <form id="formLogin">
+                <input type="email" id="loginEmail" placeholder="Correo" autocomplete="email" required>
+                <input type="password" id="loginPass" placeholder="Contraseña (mínimo 6)" autocomplete="current-password" required minlength="6">
+                <button type="submit" class="btn-principal">Iniciar sesión</button>
+                <button type="button" id="btnCrear" class="btn-secundario">Crear cuenta</button>
+            </form>
 
-        <div class="login-o"><span>o</span></div>
-        <button type="button" id="btnInvitado" class="btn-invitado">Entrar como invitado</button>
-        <p class="login-aviso">Como invitado tus tareas solo se guardan en este aparato.</p>
+            <div class="login-o"><span>o</span></div>
+            <button type="button" id="btnInvitado" class="btn-invitado">Entrar como invitado</button>
+            <p class="login-aviso">Como invitado tus tareas solo se guardan en este aparato.</p>
 
-        <p class="login-msg" id="loginMsg"></p>
+            <p class="login-msg" id="loginMsg"></p>
+        </div>
+    </section>
+
+    <div id="menu-tarea" class="modal oculto">
+        <button id="menu-editar" class="menu-opcion">Editar tarea</button>
     </div>
-</section>
 
-<div id="menu-tarea" class="modal oculto">
-  <button id="menu-editar" class="menu-opcion">Editar tarea</button>
-</div>
-<div id="modal-editar" class="modal oculto">
-    <div class="modal-caja">
-        <h3>Editar tarea</h3>
-        <input type="text" id="editar-texto">
-        <div class="editar-chips" id="editar-chips"></div>
-        <input type="datetime-local" id="editar-cuando">
-        <select id="editar-repite"></select>
-        <div class="modal-botones">
-            <button id="editar-cancelar">Cancelar</button>
-            <button id="editar-guardar">Guardar</button>
+    <div id="modal-editar" class="modal oculto">
+        <div class="modal-caja">
+            <h3>Editar tarea</h3>
+            <input type="text" id="editar-texto">
+            <div class="editar-chips" id="editar-chips"></div>
+            <input type="datetime-local" id="editar-cuando">
+            <select id="editar-repite"></select>
+            <div class="modal-botones">
+                <button id="editar-cancelar">Cancelar</button>
+                <button id="editar-guardar">Guardar</button>
+            </div>
         </div>
     </div>
-</div>
- <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="app.js"></script>
-<script src="auth.js"></script>
-   
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="app.js"></script>
+    <script src="auth.js"></script>
 </body>
 </html>
