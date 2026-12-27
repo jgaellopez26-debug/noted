@@ -39,6 +39,7 @@ button, input, select {
 /* Encabezado */
 header {
     margin-bottom: 20px;
+    position: relative;
 }
 
 .fecha {
@@ -114,6 +115,19 @@ h1 {
     font-size: 1rem;
     font-weight: 700;
     cursor: pointer;
+}
+
+/* Fila de filtros: estrella a la izquierda y pestañas */
+.fila-filtros {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.fila-filtros .pestanas {
+    flex: 1;
+    margin-bottom: 0;
 }
 
 /* Pestañas Todas / Pendientes / Hechas */
@@ -193,7 +207,7 @@ h1 {
 /* Cada tarea */
 .tarea {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 12px;
 }
 
@@ -656,10 +670,6 @@ button:active {
 }
 
 /* Botón de salir en el encabezado de Hoy */
-header {
-    position: relative;
-}
-
 .salir {
     position: absolute;
     top: 0;
@@ -934,4 +944,271 @@ header {
 
 .ajustes-ayuda-btn:hover {
     transform: scale(1.05);
+}
+
+/* Subtareas dentro de la lista */
+.subtarea {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+    font-size: 0.9rem;
+}
+
+.subtarea button {
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+    border-radius: 50%;
+    border: 2px solid #2e4d3a;
+    background: transparent;
+    color: #2e4d3a;
+    font-size: 12px;
+    line-height: 1;
+    padding: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.subtarea.hecha span {
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+
+/* Sección de subtareas dentro del modal de editar */
+.editar-sub {
+    margin-top: 12px;
+}
+
+#editar-subs {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+#editar-subs > div {
+    padding: 8px 10px;
+    background: #f3efe6;
+    border-radius: 8px;
+    font-size: 0.9rem;
+}
+
+.editar-sub-nueva {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.editar-sub-nueva input {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+#editar-sub-agregar {
+    width: 100%;
+    padding: 8px;
+    background: #2e4d3a;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Baja solo la primera subtarea, sin mover el título */
+.info .subtarea:first-of-type {
+    margin-top: 14px;
+}
+
+/* Espacio entre subtareas */
+.info .subtarea + .subtarea {
+    margin-top: 10px;
+}
+
+/* Mantiene el círculo principal a la altura del título */
+.tarea > .check {
+    align-self: flex-start;
+    margin-top: 14px;
+}
+
+/* Botón + junto al lápiz para agregar subtarea rápido */
+.agregar-sub {
+    background: transparent;
+    border: none;
+    color: var(--suave);
+    font-size: 1rem;
+    padding: 6px;
+    cursor: pointer;
+}
+
+@media (hover: none) {
+    .agregar-sub { display: inline-block; }
+}
+
+/* Flecha para plegar y desplegar las subtareas, abajo a la derecha */
+.info .plegar {
+    display: block;
+    align-self: flex-end;
+    margin-right: -120px;
+    margin-top: 16px;
+    background: transparent;
+    border: none;
+    color: #2e4d3a;
+    font-size: 0.8rem;
+    padding: 4px 0;
+    cursor: pointer;
+}
+
+/* Alinea el círculo, el título y los botones a la misma altura */
+.tarea > .check {
+    align-self: flex-start;
+    margin-top: -3px;
+}
+
+.tarea > .editar,
+.tarea > .borrar,
+.tarea > .agregar-sub {
+    align-self: flex-start;
+    margin-top: -5px;
+}
+
+/* Prioridad: estrella de filtro a la izquierda de las pestañas */
+.estrella-filtro {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    background: var(--tarjeta);
+    color: var(--suave);
+    font-size: 1.1rem;
+    cursor: pointer;
+}
+
+.estrella-filtro.activo {
+    color: #f5c518;
+    background: #fff6cc;
+}
+
+/* Botón de prioridad en el formulario de captura */
+.estrella-nueva {
+    align-self: flex-start;
+    background: transparent;
+    border: 1px solid rgba(244, 239, 230, 0.35);
+    color: var(--fondo);
+    border-radius: 999px;
+    padding: 8px 14px;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.estrella-nueva.activo {
+    color: #f5c518;
+    border-color: #f5c518;
+}
+
+/* Estrella amarilla junto al título de una tarea prioritaria */
+.marca-prioridad {
+    color: #e6b800;
+}
+
+/* Botón de prioridad dentro del modal de editar */
+#editar-prioridad {
+    background: #fff;
+    color: #444;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    padding: 10px;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+#editar-prioridad.activo {
+    color: #e6b800;
+    border-color: #e6b800;
+    font-weight: 700;
+}
+
+/* Fila de subtarea dentro del modal: texto, editar y borrar */
+#editar-subs > .editar-sub-fila {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 8px;
+    background: #f3efe6;
+    border-radius: 8px;
+    font-size: 0.9rem;
+}
+
+.editar-sub-fila span {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.editar-sub-fila button {
+    border: none;
+    background: transparent;
+    color: #2e4d3a;
+    font-size: 0.95rem;
+    padding: 4px 6px;
+    cursor: pointer;
+}
+
+/* Barra de filtros por categoría (solo aparecen las que tienen tareas) */
+.barra-categorias {
+    display: flex;
+    gap: 4px;
+    background: rgba(46, 77, 58, 0.08);
+    padding: 4px;
+    border-radius: 999px;
+    margin-bottom: 16px;
+    overflow-x: auto;
+}
+
+.barra-categorias[hidden] {
+    display: none;
+}
+
+.barra-categorias button {
+    flex: 1;
+    white-space: nowrap;
+    border: none;
+    background: transparent;
+    padding: 8px 12px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    color: var(--texto);
+    text-transform: lowercase;
+    cursor: pointer;
+}
+
+.barra-categorias button.activo {
+    background: var(--tarjeta);
+    font-weight: 600;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+/* Agarre para arrastrar las tareas */
+.agarre {
+    touch-action: none;
+    user-select: none;
+    cursor: grab;
+    color: var(--suave);
+    font-size: 0.9rem;
+    letter-spacing: -7px;
+    padding: 4px 0;
+    align-self: flex-start;
+    margin-top: 4px;
+}
+
+/* Tarea mientras se arrastra */
+#lista li.arrastrando {
+    position: relative;
+    z-index: 5;
+    box-shadow: 0 12px 28px rgba(46, 77, 58, 0.25);
+    opacity: 0.95;
 }
