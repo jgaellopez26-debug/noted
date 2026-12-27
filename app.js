@@ -27,6 +27,9 @@ irA("hoy");
 // 3. Elegir categoría (si tocas la misma otra vez, se desmarca)
 const chips = document.querySelectorAll(".chips button");
 let categoria = "";
+let prioridadNueva = false;
+let filtroPrioritarias = false;
+let filtroCategoria = "";
 
 chips.forEach(chip => {
     chip.addEventListener("click", () => {
@@ -47,7 +50,6 @@ let filtro = "todas";
 
 function marcarPestana() {
     pestanas.forEach(p => p.classList.toggle("activo", p.dataset.filtro === filtro));
-
 }
 
 pestanas.forEach(p => {
@@ -55,13 +57,6 @@ pestanas.forEach(p => {
         filtro = p.dataset.filtro;
         marcarPestana();
         render();
-    });
-});
-
-pestanas.forEach(p => {
-    p.addEventListener("click", () => {
-        filtro = p.dataset.filtro;
-        marcarPestana();
     });
 });
 
@@ -77,25 +72,49 @@ function guardar() {
 
 // 6. Dibujar la lista
 const lista = document.getElementById("lista");
+const barraCategorias = document.getElementById("barraCategorias");
+const ORDEN_CATEGORIAS = ["Trabajo", "Estudio", "Personal", "Bienestar"];
+
+function pintarCategorias() {
+    barraCategorias.innerHTML = "";
+    ORDEN_CATEGORIAS.forEach(c => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.textContent = c;
+        b.dataset.cat = c;
+        b.classList.toggle("activo", filtroCategoria === c);
+        barraCategorias.appendChild(b);
+    });
+}
+
+barraCategorias.addEventListener("click", e => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    filtroCategoria = filtroCategoria === b.dataset.cat ? "" : b.dataset.cat;
+    render();
+});
+const plegadas = new Set();
 
 function formatoCuando(texto) {
     if (!texto) return "";
     return new Date(texto).toLocaleString("es-MX", {
-    day: "numeric",
+        day: "numeric",
         month: "short",
         hour: "numeric",
         minute: "2-digit",
-        hour12: true   
+        hour12: true
     });
 }
 
 function render() {
     lista.innerHTML = "";
+    pintarCategorias();
 
     const visibles = tareas.filter(t => {
-        if (filtro === "pendientes") return !t.hecha;
+        if (filtroPrioritarias && !t.prioridad) return false;
+        if (filtroCategoria && t.categoria !== filtroCategoria) return false;
         if (filtro === "hechas") return t.hecha;
-        return true;
+        return !t.hecha;
     });
 
     if (visibles.length === 0) {
@@ -110,32 +129,92 @@ function render() {
         if (t.repite === "dia") detalles.push("cada día");
         if (t.repite === "semana") detalles.push("cada semana");
 
+        const tieneSubs = (t.subtareas || []).length > 0;
+        const plegada = plegadas.has(t.id);
+
         const li = document.createElement("li");
         li.className = t.hecha ? "tarea hecha" : "tarea";
         li.dataset.id = t.id;
         li.innerHTML = `
+            <span class="agarre" aria-hidden="true">⋮⋮</span>
             <button class="check" data-accion="marcar">${t.hecha ? "✓" : ""}</button>
             <div class="info">
                 <span class="titulo"></span>
                 <span class="meta"></span>
             </div>
+            <button class="agregar-sub" data-accion="agregar-sub">+</button>
             <button class="editar" data-accion="editar">✎</button>
             <button class="borrar" data-accion="borrar">✕</button>
         `;
         li.querySelector(".titulo").textContent = t.titulo;
+        if (t.prioridad) {
+            const marca = document.createElement("span");
+            marca.className = "marca-prioridad";
+            marca.textContent = "★ ";
+            li.querySelector(".titulo").prepend(marca);
+        }
         li.querySelector(".meta").textContent = detalles.join(" · ");
+
+        const info = li.querySelector(".info");
+
+        if (!plegada) {
+            (t.subtareas || []).forEach((s, i) => {
+                const fila = document.createElement("div");
+                fila.className = "subtarea" + (s.hecha ? " hecha" : "");
+                const btn = document.createElement("button");
+                btn.dataset.accion = "marcar-sub";
+                btn.dataset.indice = i;
+                btn.textContent = s.hecha ? "✓" : "";
+                const txt = document.createElement("span");
+                txt.textContent = s.texto;
+                fila.append(btn, txt);
+                info.appendChild(fila);
+            });
+        }
+
+        if (tieneSubs) {
+            const btnPlegar = document.createElement("button");
+            btnPlegar.className = "plegar";
+            btnPlegar.dataset.accion = "plegar";
+            btnPlegar.textContent = plegada ? "Subtareas ▲" : "Subtareas ▼";
+            info.appendChild(btnPlegar);
+        }
+
         lista.appendChild(li);
     });
 }
 
-// 7. Marcar como hecha o borrar
+// 7. Marcar como hecha, borrar, subtareas y editar
 lista.addEventListener("click", e => {
     const boton = e.target.closest("button");
     if (!boton) return;
 
     const id = Number(boton.closest("li").dataset.id);
-        if (boton.dataset.accion === "editar") {
+
+    if (boton.dataset.accion === "editar") {
         abrirEditar(id);
+        return;
+    }
+
+    if (boton.dataset.accion === "agregar-sub") {
+        abrirEditar(id);
+        editarSubTexto.focus();
+        return;
+    }
+
+    if (boton.dataset.accion === "plegar") {
+        if (plegadas.has(id)) plegadas.delete(id);
+        else plegadas.add(id);
+        render();
+        return;
+    }
+
+    if (boton.dataset.accion === "marcar-sub") {
+        const t = tareas.find(t => t.id === id);
+        const s = t.subtareas[Number(boton.dataset.indice)];
+        s.hecha = !s.hecha;
+        guardar();
+        render();
         return;
     }
 
@@ -144,6 +223,7 @@ lista.addEventListener("click", e => {
         t.hecha = !t.hecha;
         t.hechaEn = t.hecha ? Date.now() : null;
     }
+
     if (boton.dataset.accion === "borrar") {
         tareas = tareas.filter(t => t.id !== id);
     }
@@ -167,13 +247,16 @@ form.addEventListener("submit", e => {
         categoria: categoria,
         cuando: document.getElementById("cuando").value,
         repite: document.getElementById("repite").value,
-        hecha: false
+        hecha: false,
+        prioridad: prioridadNueva
     });
 
     guardar();
     form.reset();
     chips.forEach(c => c.classList.remove("activo"));
     categoria = "";
+    prioridadNueva = false;
+    pintarPrioridad(btnNuevaPrioridad, false, "Prioritaria");
     render();
 });
 
@@ -216,6 +299,7 @@ function duracionElegida() {
     const m = Number(inpMinutos.value) || 0;
     return (h * 60 + m) * 60 * 1000;
 }
+
 // 10. Selector de tarea
 function llenarSelector() {
     const actual = selTarea.value;
@@ -269,11 +353,11 @@ function terminar() {
     clearInterval(timer);
     timer = null;
     enfoque.estado = "terminado";
-    const sesiones = JSON.parse(localStorage.getItem("nudge_sesiones")  || "[]");
+    const sesiones = JSON.parse(localStorage.getItem("nudge_sesiones") || "[]");
     sesiones.push({ fin: enfoque.finEn, ms: enfoque.total });
     localStorage.setItem("nudge_sesiones", JSON.stringify(sesiones));
     guardarEnfoque();
-        if (window.nudgeSesion) nudgeSesion(enfoque.finEn, enfoque.total);
+    if (window.nudgeSesion) nudgeSesion(enfoque.finEn, enfoque.total);
     if (navigator.vibrate) navigator.vibrate([300, 150, 300]);
     pintarEnfoque();
 }
@@ -282,6 +366,7 @@ function arrancarTimer() {
     clearInterval(timer);
     timer = setInterval(tick, 500);
 }
+
 // 12. Botones de Enfoque
 btnIniciar.addEventListener("click", () => {
     if (!enfoque) {
@@ -369,6 +454,7 @@ if (enfoque && enfoque.tareaId) selTarea.value = enfoque.tareaId;
 if (enfoque && enfoque.estado === "corriendo") arrancarTimer();
 
 pintarEnfoque();
+
 // 14. Progreso
 function clave(fecha) {
     return new Date(fecha).toLocaleDateString("sv-SE");
@@ -470,6 +556,78 @@ const editarChips = document.getElementById("editar-chips");
 let editandoId = null;
 let editarCategoria = "";
 
+let editarSubtareas = [];
+const editarSubTexto = document.getElementById("editar-sub-texto");
+const editarSubs = document.getElementById("editar-subs");
+
+let editandoSub = -1;
+const btnSubAgregar = document.getElementById("editar-sub-agregar");
+
+function cancelarEdicionSub() {
+    editandoSub = -1;
+    editarSubTexto.value = "";
+    btnSubAgregar.textContent = "Agregar subtarea";
+}
+
+function pintarEditarSubs() {
+    editarSubs.innerHTML = "";
+    editarSubtareas.forEach((s, i) => {
+        const fila = document.createElement("div");
+        fila.className = "editar-sub-fila";
+
+        const txt = document.createElement("span");
+        txt.textContent = s.texto;
+
+        const editar = document.createElement("button");
+        editar.type = "button";
+        editar.dataset.subAccion = "editar";
+        editar.dataset.indice = i;
+        editar.textContent = "✎";
+
+        const borrar = document.createElement("button");
+        borrar.type = "button";
+        borrar.dataset.subAccion = "borrar";
+        borrar.dataset.indice = i;
+        borrar.textContent = "✕";
+
+        fila.append(txt, editar, borrar);
+        editarSubs.appendChild(fila);
+    });
+}
+
+editarSubs.addEventListener("click", e => {
+    const boton = e.target.closest("button");
+    if (!boton) return;
+    const i = Number(boton.dataset.indice);
+
+    if (boton.dataset.subAccion === "borrar") {
+        editarSubtareas.splice(i, 1);
+        if (editandoSub === i) cancelarEdicionSub();
+        else if (editandoSub > i) editandoSub--;
+        pintarEditarSubs();
+    }
+
+    if (boton.dataset.subAccion === "editar") {
+        editandoSub = i;
+        editarSubTexto.value = editarSubtareas[i].texto;
+        btnSubAgregar.textContent = "Guardar subtarea";
+        editarSubTexto.focus();
+    }
+});
+
+btnSubAgregar.addEventListener("click", () => {
+    const texto = editarSubTexto.value.trim();
+    if (!texto) return;
+    if (editandoSub >= 0) {
+        editarSubtareas[editandoSub].texto = texto;
+        cancelarEdicionSub();
+    } else {
+        editarSubtareas.push({ texto, hecha: false });
+        editarSubTexto.value = "";
+    }
+    pintarEditarSubs();
+});
+
 // Copiar las opciones de repetición del formulario de crear
 editarRepite.innerHTML = document.getElementById("repite").innerHTML;
 
@@ -500,6 +658,11 @@ function abrirEditar(id) {
     editarCuando.value = t.cuando || "";
     editarRepite.value = t.repite || "";
     editarCategoria = t.categoria || "";
+    cancelarEdicionSub();
+    editarPrioridad = !!t.prioridad;
+    pintarPrioridad(btnEditarPrioridad, editarPrioridad, "Prioritaria");
+    editarSubtareas = (t.subtareas || []).map(s => ({ ...s }));
+    pintarEditarSubs();
     editarChips.querySelectorAll("button").forEach(b =>
         b.classList.toggle("activo", b.dataset.cat === editarCategoria));
     modalEditar.classList.remove("oculto");
@@ -521,6 +684,8 @@ document.getElementById("editar-guardar").addEventListener("click", () => {
     t.categoria = editarCategoria;
     t.cuando = editarCuando.value;
     t.repite = editarRepite.value;
+    t.subtareas = editarSubtareas;
+    t.prioridad = editarPrioridad;
     guardar();
     render();
     cerrarEditar();
@@ -535,6 +700,7 @@ let inicioY = 0;
 
 lista.addEventListener("pointerdown", e => {
     if (e.pointerType !== "touch") return;
+    if (e.target.closest(".agarre")) return;
     const li = e.target.closest("li.tarea");
     if (!li) return;
     inicioX = e.clientX;
@@ -567,7 +733,101 @@ menuTarea.addEventListener("click", e => {
     if (e.target === menuTarea) menuTarea.classList.add("oculto");
 });
 
+// 17. Prioridad con estrella
+const btnNuevaPrioridad = document.getElementById("nuevaPrioridad");
+const btnFiltroPrioridad = document.getElementById("btnPrioridadFiltro");
+const btnEditarPrioridad = document.getElementById("editar-prioridad");
+let editarPrioridad = false;
+
+function pintarPrioridad(boton, activa, texto) {
+    boton.classList.toggle("activo", activa);
+    boton.textContent = (activa ? "★ " : "☆ ") + texto;
+}
+
+btnNuevaPrioridad.addEventListener("click", () => {
+    prioridadNueva = !prioridadNueva;
+    pintarPrioridad(btnNuevaPrioridad, prioridadNueva, "Prioritaria");
+});
+
+btnFiltroPrioridad.addEventListener("click", () => {
+    filtroPrioritarias = !filtroPrioritarias;
+    btnFiltroPrioridad.classList.toggle("activo", filtroPrioritarias);
+    btnFiltroPrioridad.textContent = filtroPrioritarias ? "★" : "☆";
+    render();
+});
+
+btnEditarPrioridad.addEventListener("click", () => {
+    editarPrioridad = !editarPrioridad;
+    pintarPrioridad(btnEditarPrioridad, editarPrioridad, "Prioritaria");
+});
+
 // Registrar el service worker (para poder instalar la app)
 if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("sw.js");
 }
+
+// 18. Ordenar arrastrando desde el agarre ⋮⋮
+let arrastre = null;
+
+function reordenarVisibles(idsNuevos) {
+    const posiciones = [];
+    tareas.forEach((t, i) => {
+        if (idsNuevos.includes(t.id)) posiciones.push(i);
+    });
+    const porId = new Map(tareas.map(t => [t.id, t]));
+    const nuevas = idsNuevos.map(id => porId.get(id));
+    posiciones.forEach((pos, k) => {
+        tareas[pos] = nuevas[k];
+    });
+}
+
+lista.addEventListener("pointerdown", e => {
+    const agarre = e.target.closest(".agarre");
+    if (!agarre) return;
+    e.preventDefault();
+    const li = agarre.closest("li.tarea");
+    arrastre = {
+        li,
+        inicioTop: li.getBoundingClientRect().top,
+        inicioY: e.clientY,
+        tY: 0
+    };
+    li.classList.add("arrastrando");
+});
+
+document.addEventListener("pointermove", e => {
+    if (!arrastre) return;
+    e.preventDefault();
+    const li = arrastre.li;
+    const deseado = arrastre.inicioTop + (e.clientY - arrastre.inicioY);
+    const base = li.getBoundingClientRect().top - arrastre.tY;
+    arrastre.tY = deseado - base;
+    li.style.transform = `translateY(${arrastre.tY}px)`;
+
+    const centro = deseado + li.offsetHeight / 2;
+    const anterior = li.previousElementSibling;
+    const siguiente = li.nextElementSibling;
+
+    if (anterior && anterior.matches("li.tarea") &&
+        centro < anterior.getBoundingClientRect().top + anterior.offsetHeight / 2) {
+        lista.insertBefore(li, anterior);
+    } else if (siguiente && siguiente.matches("li.tarea") &&
+        centro > siguiente.getBoundingClientRect().top + siguiente.offsetHeight / 2) {
+        lista.insertBefore(siguiente, li);
+    }
+}, { passive: false });
+
+function terminarArrastre() {
+    if (!arrastre) return;
+    const li = arrastre.li;
+    li.classList.remove("arrastrando");
+    li.style.transform = "";
+    const ids = [...lista.querySelectorAll("li.tarea")].map(el => Number(el.dataset.id));
+    arrastre = null;
+    reordenarVisibles(ids);
+    guardar();
+    render();
+}
+
+document.addEventListener("pointerup", terminarArrastre);
+document.addEventListener("pointercancel", terminarArrastre);
