@@ -240,6 +240,7 @@ h1 {
 .meta:empty {
     display: none;
 }
+
 .editar,
 .borrar {
     border: none;
@@ -251,19 +252,19 @@ h1 {
 }
 
 @media (hover: none) {
-  .editar { display: none; }
+    .editar { display: none; }
 }
 
 .modal-caja {
-   background: #fff;
-  padding: 20px;
-  border-radius: 16px;
-  width: min(90%, 340px);
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  max-height: 90vh;
-  overflow-y: auto;
+    background: #fff;
+    padding: 20px;
+    border-radius: 16px;
+    width: min(90%, 340px);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: 90vh;
+    overflow-y: auto;
 }
 
 #lista .vacio {
@@ -300,6 +301,7 @@ h1 {
 .captura select option:checked {
     background: rgba(46, 77, 58, 0.15);
 }
+
 /* Pantalla Enfoque */
 [hidden] {
     display: none !important;
@@ -431,6 +433,7 @@ h1 {
     font-weight: 700;
     cursor: pointer;
 }
+
 /* Pantalla Progreso */
 .stat {
     border-radius: 24px;
@@ -530,6 +533,7 @@ h1 {
     outline: 2px solid var(--bosque);
     outline-offset: 2px;
 }
+
 /* Efecto reactivo: se agrandan al pasar el mouse */
 button,
 #lista li,
@@ -564,6 +568,7 @@ button:active {
         transition: none;
     }
 }
+
 /* Pantalla de inicio de sesión */
 .login {
     position: fixed;
@@ -667,6 +672,7 @@ header {
     font-size: 0.8rem;
     cursor: pointer;
 }
+
 /* Saludo en Hoy */
 .saludo {
     font-size: 1.1rem;
@@ -796,49 +802,53 @@ header {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(31, 42,34,  0.35);
+    background: rgba(31, 42, 34, 0.35);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     z-index: 100;
 }
-.modal.oculto { display: none; }
+
+.modal.oculto {
+    display: none;
+}
 
 .modal-caja h3 {
-  margin: 0 ;
+    margin: 0;
 }
 
 .modal-caja input {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 10px 12px;
-  border: 1px solid #ccc;
-  border-radius: 10px;
-  font-size: 1rem;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    font-size: 1rem;
 }
 
 .modal-botones {
-  display: flex;
-  gap: 10px;
-  margin-top: 16px;
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
 }
 
 .modal-botones button {
-  flex: 1;
-  padding: 10px;
-  border: none;
-  border-radius: 10px;
-  font-size: 1rem;
-  cursor: pointer;
+    flex: 1;
+    padding: 10px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    cursor: pointer;
 }
 
 #editar-cancelar {
-  background: #eee;
+    background: #eee;
 }
 
 #editar-guardar {
-  background: #2f7d5b;
-  color: #fff;
+    background: #2f7d5b;
+    color: #fff;
 }
+
 .menu-opcion {
     background: #fff;
     color: var(--texto);
@@ -856,33 +866,72 @@ header {
     user-select: none;
     -webkit-touch-callout: none;
 }
+
 .modal-caja select {
-  width: 100%;
-  padding: 10px 12px;
-  border: 1px solid #ccc;
-  border-radius: 10px;
-  font-size: 1rem;
-  background: #fff;
-  color: var(--texto);
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    font-size: 1rem;
+    background: #fff;
+    color: var(--texto);
 }
 
 .editar-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
 }
 
 .editar-chips button {
-  background: #eee;
-  color: var(--texto);
-  border: none;
-  padding: 8px 14px;
-  border-radius: 999px;
-  font-size: 0.85rem;
-  cursor: pointer;
+    background: #eee;
+    color: var(--texto);
+    border: none;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    cursor: pointer;
 }
 
 .editar-chips button.activo {
-  background: var(--bosque);
-  color: var(--lima);
+    background: var(--bosque);
+    color: var(--lima);
+}
+
+/* Bloque de ayuda al final de Ajustes */
+.ajustes-ayuda {
+    margin-top: 24px;
+    padding: 16px;
+    border-radius: 16px;
+    background: var(--tarjeta);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.ajustes-ayuda h3 {
+    font-size: 1rem;
+    color: var(--bosque);
+}
+
+.ajustes-ayuda p {
+    font-size: 0.9rem;
+    color: var(--suave);
+}
+
+.ajustes-ayuda-btn {
+    display: inline-block;
+    align-self: center;
+    padding: 10px 18px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: bold;
+    background: var(--bosque);
+    color: var(--lima);
+    transition: transform 0.2s ease;
+}
+
+.ajustes-ayuda-btn:hover {
+    transform: scale(1.05);
 }
