@@ -118,8 +118,11 @@ async function cargarNube() {
             cuando: r.cuando ? aLocal(r.cuando) : "",
             repite: r.repite || "no",
             hecha: r.hecha,
-            hechaEn: r.hecha_en ? new Date(r.hecha_en).getTime() : null
-        })).sort((a, b) => b.id - a.id);
+            hechaEn: r.hecha_en ? new Date(r.hecha_en).getTime() : null,
+            subtareas: Array.isArray(r.subtareas) ? r.subtareas : [],
+            prioridad: !!r.prioridad,
+            orden: Number(r.orden) || 0
+        })).sort((a, b) => a.orden - b.orden || b.id - a.id);
         localStorage.setItem("nudge_tareas", JSON.stringify(tareas));
     }
 
@@ -149,7 +152,7 @@ async function cargarNube() {
 async function subirTodo() {
     if (!usuario) return;
 
-    const filas = tareas.map(t => ({
+    const filas = tareas.map((t, i) => ({
         user_id: usuario.id,
         id: t.id,
         titulo: t.titulo,
@@ -157,7 +160,10 @@ async function subirTodo() {
         cuando: t.cuando ? new Date(t.cuando).toISOString() : null,
         repite: t.repite || "no",
         hecha: !!t.hecha,
-        hecha_en: t.hechaEn ? new Date(t.hechaEn).toISOString() : null
+        hecha_en: t.hechaEn ? new Date(t.hechaEn).toISOString() : null,
+        subtareas: t.subtareas || [],
+        prioridad: !!t.prioridad,
+        orden: i
     }));
 
     if (filas.length) {
