@@ -267,7 +267,7 @@ document.getElementById("btnBorrarTodo").addEventListener("click", () => {
 
 // ---------- Notificaciones ----------
 // Pega aquí tu llave PÚBLICA de VAPID (la privada NUNCA va aquí)
-const VAPID_PUBLICA = "BH_HEawDKEG6mPDeNmXl5k7m9uMkuonvbogrj_JnrCcVLTbkZg2H8P5uR_myp5n3gzlt-4cS2JKtF7KCw6ttI1Q";
+const VAPID_PUBLICA = "BO8x3WuajFeLLA9N7nvRs15v4FE_5JV6_bbrvOhjG5cj-u3CVka57GXbzarOl1krKmio3mU6W8o79MnniPuOjps";
 
 const btnNotif = document.getElementById("btnNotif");
 const notifEstado = document.getElementById("notifEstado");
