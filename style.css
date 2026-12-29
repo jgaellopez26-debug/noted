@@ -1167,6 +1167,11 @@ button:active {
     border-radius: 999px;
     margin-bottom: 16px;
     overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.barra-filtros::-webkit-scrollbar {
+    display: none;
 }
 
 .barra-categorias[hidden] {
